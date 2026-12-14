@@ -105,7 +105,7 @@ Streaming depends on third-party websites — availability is not guaranteed. Th
 
 <div align="center">
 
-## فارسی 🇮🇷
+## فارسی
 
 **Va4play** یه پلیر موزیک سریع و خوشگل برای ویندوزه:
 
