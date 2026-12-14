@@ -1,32 +1,49 @@
-# Va4play
-
-<div align="center">
-  <img src="logo.jpg" alt="Va4play" width="160">
-</div>
-
 <div align="center">
 
-![Version](https://img.shields.io/badge/version-2.5.1-ff8e5e?style=flat-square)
-![Platform](https://img.shields.io/badge/platform-Windows-0078d4?style=flat-square)
-![Electron](https://img.shields.io/badge/Electron-31-47848f?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+<img src="logo.jpg" alt="Va4play" width="140" style="border-radius:24px">
 
-**A fast, beautiful music player for Windows — search & stream, local music, Telegram import, and a UI that changes color with every song.**
+# 🎵 Va4play
+
+**A fast, beautiful music player for Windows.**
+Search & stream · Local music · Telegram import · Synced lyrics · 10-band EQ — with a theme that repaints itself for every song.
+
+![Version](https://img.shields.io/badge/version-2.6.0-ff8e5e?style=for-the-badge&labelColor=1c1712)
+![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078d4?style=for-the-badge&labelColor=1c1712&logo=windows)
+![Electron](https://img.shields.io/badge/Electron-31-47848f?style=for-the-badge&labelColor=1c1712&logo=electron)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge&labelColor=1c1712)
+
+[⬇️ Download latest](../../releases/latest) · [📦 All releases](../../releases) · [🐛 Report a bug](../../issues)
 
 </div>
 
 ---
 
-## ✨ Features
+## ✨ What's inside
 
-- 🔍 **Search & stream** — search your favorite music sites and play instantly (auto-detects site search)
-- 🎨 **Dynamic color theme** — the whole app recolors itself from the album art of the playing track
-- 🖥️ **Glassmorphism dark UI** — frosted sidebars, glass mini-player, immersive full-screen now-playing view with a wavy seekbar
-- 📁 **Local music** — add songs or entire folders from your PC; they play right alongside online tracks
-- ✈️ **Telegram import** — log in with your phone number (2FA supported) and import audio from your Saved Messages straight into the library
-- 📚 **Library** — playlists, daily mixes, favorites, queue, and a dedicated Telegram tab
-- 🏠 **Home** — daily suggested mix + recently played
-- 🌐 **Persian-friendly** — bundled Vazirmatn font so Persian titles render beautifully
+| | Feature | |
+|---|---|---|
+| 🔍 | **Search & stream** | Search your favorite music sites and play instantly — results filtered to the best quality (320 kbps) |
+| 🎨 | **Dynamic theme** | The entire app recolors itself from the album art of the playing track |
+| 🎤 | **Synced lyrics** | Time-synced lyrics in the full-screen player (via LRCLIB) — remix-proof search, click any line to jump, cached offline |
+| 🎚️ | **10-band EQ + Auto Volume** | Full equalizer with presets, plus automatic loudness leveling between tracks |
+| 📁 | **Local music** | Add songs or entire folders from your PC — they live right next to your online tracks |
+| ✈️ | **Telegram import** | Log in with your phone number (2FA supported) and import audio from Saved Messages into the library |
+| 📚 | **Library** | Playlists, Daily Mixes refreshed every day, favorites, play queue, and a dedicated Telegram tab |
+| 🏠 | **Home** | Fresh suggested mixes daily + recently played |
+| 🖥️ | **Glassmorphism UI** | Frosted panels, glass mini-player, immersive full-screen now-playing view with a wavy seekbar |
+| 🌐 | **Persian-friendly** | Bundled Vazirmatn font so Persian titles render beautifully |
+
+## 🎹 Keyboard & system shortcuts
+
+| Key | Action |
+|---|---|
+| `Space` | Play / Pause |
+| `→` / `←` | Next / Previous track |
+| `N` / `P` | Next / Previous track |
+| `Ctrl+F` | Focus search |
+| Media keys | Play-pause / Next / Previous — even when minimized to tray |
+
+Closing the window minimizes Va4play to the **system tray** (right-click the tray icon to quit or control playback).
 
 ## 📸 Screenshots
 
@@ -40,7 +57,10 @@
 
 ## 📦 Install
 
-Grab the latest installer from [**Releases**](../../releases): `Va4play-Setup-x.y.z.exe` — one-click install, no dependencies needed.
+Grab the latest build from [**Releases**](../../releases/latest):
+
+- `Va4play-Setup-x.y.z.exe` — one-click installer, no dependencies needed
+- `Va4play-Portable-x.y.z.zip` — unzip anywhere and run `Va4play.exe`, nothing gets installed
 
 ## 🛠️ Build from source
 
@@ -55,7 +75,7 @@ Requires [Node.js](https://nodejs.org) 18+ on Windows.
 ## 🗂️ Project layout
 
 ```
-├── main.js          # Electron main process (streaming, tags, Telegram IPC)
+├── main.js          # Electron main process (streaming, tags, Telegram IPC, tray, media keys)
 ├── preload.js       # context bridge (api.*)
 ├── index.html       # entire UI: markup, styles, app logic
 ├── assets/fonts/    # Nunito + Vazirmatn (Persian)
@@ -63,23 +83,42 @@ Requires [Node.js](https://nodejs.org) 18+ on Windows.
 └── docs/            # screenshots
 ```
 
+<details>
+<summary><b>❓ FAQ</b></summary>
+
+**Lyrics didn't load for my song?**
+Lyrics come from [LRCLIB](https://lrclib.net) and need a synced (`.lrc`) version to exist. Va4play automatically strips tags like *(Remix)*, *(Slowed Reverb)*, *(feat. …)* from the title and retries before giving up.
+
+**Is Telegram login safe?**
+It uses your own account via MTProto — credentials stay on your machine. Intended for personal use only.
+
+**Where are playlists stored?**
+Everything (playlists, favorites, EQ, lyrics cache) lives in the app's local storage on your PC — no account, no cloud.
+
+</details>
+
 ## ⚠️ Disclaimer
 
-The Telegram feature is for personal use with your own account. Streaming depends on third-party websites — availability is not guaranteed.
+Streaming depends on third-party websites — availability is not guaranteed. The Telegram feature is for personal use with your own account.
 
 ---
 
-## فارسی
+<div align="center">
+
+## فارسی 🇮🇷
 
 **Va4play** یه پلیر موزیک سریع و خوشگل برای ویندوزه:
 
-- جستجو و پخش آنلاین از سایت‌های موزیک مورد علاقه‌ت
-- آهنگ‌های لوکال کامپیوتر کنار آهنگ‌های آنلاین
-- ورود با تلگرام (کد + رمز دو مرحله‌ای) و ایمپورت آهنگ‌های Saved Messages
-- تم داینامیک: کل رنگ اپ با هر آهنگ عوض می‌شه
-- پلی‌لیست، میکس روزانه، علاقه‌مندی‌ها و صف پخش
+- 🔍 جستجو و پخش آنلاین از سایت‌های موزیک مورد علاقه‌ت — فقط با بهترین کیفیت (۳۲۰)
+- 📁 آهنگ‌های لوکال کامپیوتر کنار آهنگ‌های آنلاین
+- ✈️ ورود با تلگرام (کد تأیید + رمز دو مرحله‌ای) و ایمپورت آهنگ‌های Saved Messages
+- 🎤 لیریک همزمان با آهنگ در صفحه فول‌اسکرین — با کلیک روی هر خط، به همون لحظه پرش کن
+- 🎚️ اکولایزر ۱۰ باندی + بلندی صدای خودکار بین آهنگ‌ها
+- 🎨 تم داینامیک: کل رنگ اپ با هر آهنگ عوض می‌شه
+- 📚 پلی‌لیست، میکس پیشنهادی روزانه، علاقه‌مندی‌ها و صف پخش
+- 🖥️ بستن پنجره → مینیمایز به System Tray + کنترل با مدیاکلیدهای کیبورد
 
-**نصب:** از بخش [Releases](../../releases) فایل `Va4play-Setup-x.y.z.exe` رو بگیر و نصب کن.
+**نصب:** از بخش [Releases](../../releases/latest) فایل `Va4play-Setup-x.y.z.exe` رو بگیر و نصب کن — یا نسخه پرتابل ZIP رو باز کن و `Va4play.exe` رو اجرا کن.
 
 **بیلد از سورس:** Node.js 18+ لازمه:
 
@@ -87,3 +126,5 @@ The Telegram feature is for personal use with your own account. Streaming depend
 npm install
 npm run dist
 ```
+
+</div>
