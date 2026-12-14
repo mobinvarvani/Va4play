@@ -1,10 +1,43 @@
-const { app, BrowserWindow, ipcMain, session, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, session, dialog, Tray, Menu, globalShortcut } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36';
 
 const refs = new Map();
-let win = null;
+let win = null, tray = null, quitting = false;
+
+function sendMedia(ch) { if (win && !win.isDestroyed()) win.webContents.send('media', ch); }
+
+function showWindow() {
+  if (!win) return;
+  if (win.isMinimized()) win.restore();
+  win.show();
+  win.focus();
+}
+
+function createTray() {
+  try {
+    tray = new Tray(path.join(__dirname, 'build', 'icon.png'));
+    tray.setToolTip('Va4play');
+    tray.setContextMenu(Menu.buildFromTemplate([
+      { label: 'Show Va4play', click: showWindow },
+      { type: 'separator' },
+      { label: 'Play / Pause', click: () => sendMedia('playpause') },
+      { label: 'Next', click: () => sendMedia('next') },
+      { label: 'Previous', click: () => sendMedia('prev') },
+      { type: 'separator' },
+      { label: 'Quit', click: () => { quitting = true; app.quit(); } }
+    ]));
+    tray.on('click', showWindow);
+  } catch (e) { console.error('tray failed:', e); }
+}
+
+function registerMediaKeys() {
+  const map = [['MediaPlayPause', 'playpause'], ['MediaNextTrack', 'next'], ['MediaPreviousTrack', 'prev']];
+  for (const [key, ch] of map) {
+    try { globalShortcut.register(key, () => sendMedia(ch)); } catch {}
+  }
+}
 
 function createWindow() {
   win = new BrowserWindow({
@@ -13,6 +46,10 @@ function createWindow() {
     webPreferences: { preload: path.join(__dirname, 'preload.js') }
   });
   win.loadFile('index.html');
+  // closing the window hides to tray; quit from the tray menu
+  win.on('close', e => {
+    if (!quitting) { e.preventDefault(); win.hide(); }
+  });
 }
 
 app.whenReady().then(() => {
@@ -325,6 +362,12 @@ app.whenReady().then(() => {
   });
 
   createWindow();
+  createTray();
+  registerMediaKeys();
 });
+
+app.on('before-quit', () => { quitting = true; });
+
+app.on('will-quit', () => { try { globalShortcut.unregisterAll(); } catch {} });
 
 app.on('window-all-closed', () => app.quit());

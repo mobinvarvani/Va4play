@@ -1,6 +1,6 @@
 {
     "name": "sonic-player",
-    "version": "2.5.1",
+    "version": "2.6.0",
     "description": "Search and stream music from your favorite sites",
     "author": "Va4play",
     "main": "main.js",

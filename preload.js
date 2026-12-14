@@ -12,5 +12,6 @@ contextBridge.exposeInMainWorld('api', {
   tgSaved: () => ipcRenderer.invoke('tgSaved'),
   tgImport: (ids) => ipcRenderer.invoke('tgImport', ids),
   tgLogout: () => ipcRenderer.invoke('tgLogout'),
-  tgProgress: (cb) => { ipcRenderer.removeAllListeners('tgprog'); ipcRenderer.on('tgprog', (_, d) => cb(d)); }
+  tgProgress: (cb) => { ipcRenderer.removeAllListeners('tgprog'); ipcRenderer.on('tgprog', (_, d) => cb(d)); },
+  onMedia: (cb) => { ipcRenderer.removeAllListeners('media'); ipcRenderer.on('media', (_, ch) => cb(ch)); }
 });
