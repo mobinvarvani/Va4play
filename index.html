@@ -7,7 +7,7 @@
 <meta name="description" content="دانلود Va4play، پخش‌کننده موسیقی رایگان برای ویندوز: پخش آنلاین، موسیقی محلی، وارد کردن از تلگرام، متن ترانه همزمان، اکولایزر ۱۰ باندی و تم پویا.">
 <meta name="keywords" content="va4play, music player, windows, پلیر موزیک, دانلود موزیک پلیر, اکولایزر, تلگرام">
 <meta property="og:title" content="Va4play — Music Player for Windows">
-<meta property="og:description" content="Search & stream, local music, Telegram import, synced lyrics, 10-band EQ — with a theme that changes with every song.">
+<meta property="og:description" content="Search & stream, local music, Telegram import, synced lyrics, 10-band EQ.">
 <meta property="og:image" content="https://mobinvarvani.github.io/Va4play/logo.jpg">
 <meta property="og:url" content="https://mobinvarvani.github.io/Va4play/">
 <meta property="og:type" content="website">
@@ -31,140 +31,187 @@
 }
 </script>
 <style>
-/* ---- Material 3 Expressive tokens (warm / from Va4play art) ---- */
 :root{
-  --surface:#141110;
-  --surface-1:#1e1a16;
-  --surface-2:#282219;
-  --surface-3:#332a1e;
-  --on-surface:#efe7dd;
-  --on-surface-var:#cfc5b8;
-  --outline:rgba(239,231,221,.11);
-  --primary:#ffb877;
-  --primary-deep:#f2913c;
-  --on-primary:#40260a;
-  --prim-c:#4d3517;      /* primary container */
-  --on-prim-c:#ffdcc0;
-  --tert-c:#1f3d33;      /* tertiary container */
-  --on-tert-c:#8ce0c4;
-  --r-card:28px;
-  --r-big:36px;
+  /* exact app palette */
+  --bg:#161210;--sCL:#191411;--sC:#201913;--sCH:#2b221a;--sCHi:#372c21;
+  --tx:#ede7e0;--mut:#cbc3ba;--out:#4d453d;
+  --pri:#ffb877;--priD:#f2913c;--onPri:#4a2500;
+  --tert:#8ce0c4;--onTert:#00382a;
+  --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{
   font-family:'Vazirmatn','Segoe UI',Tahoma,system-ui,sans-serif;
-  background:var(--surface);color:var(--on-surface);
-  line-height:1.9;overflow-x:hidden;
+  background:var(--bg);color:var(--tx);line-height:1.9;overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-/* M3 tonal glow blobs */
-body::before,body::after{content:'';position:fixed;z-index:-1;pointer-events:none;border-radius:50%}
-body::before{width:640px;height:640px;top:-220px;left:-160px;background:radial-gradient(circle,rgba(255,184,119,.13),transparent 68%)}
-body::after{width:560px;height:560px;bottom:-200px;right:-140px;background:radial-gradient(circle,rgba(140,224,196,.09),transparent 68%)}
-a{color:var(--primary);text-decoration:none}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+/* drifting app-style glows */
+.blob{position:fixed;z-index:-2;border-radius:50%;pointer-events:none;filter:blur(10px);animation:drift 26s ease-in-out infinite alternate}
+.b1{width:640px;height:640px;top:-230px;left:-170px;background:radial-gradient(circle,rgba(255,184,119,.16),transparent 66%)}
+.b2{width:560px;height:560px;bottom:-210px;right:-150px;background:radial-gradient(circle,rgba(140,224,196,.1),transparent 66%);animation-delay:-13s}
+@keyframes drift{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(60px,40px) scale(1.08)}
+  100%{transform:translate(-40px,20px) scale(.96)}
+}
+a{color:var(--pri);text-decoration:none}
+.wrap{max-width:1020px;margin:0 auto;padding:0 22px}
 
-header{padding:76px 0 44px;text-align:center}
-.logo{width:128px;height:128px;border-radius:32px;box-shadow:0 22px 55px rgba(242,145,60,.28);transition:transform .5s cubic-bezier(.34,1.56,.5,1)}
-.logo:hover{transform:scale(1.07) rotate(-3deg)}
-h1{font-size:clamp(38px,6.5vw,58px);font-weight:900;margin:24px 0 8px;letter-spacing:-.5px}
-h1 b{background:linear-gradient(120deg,var(--primary),var(--primary-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
-.tagline{font-size:clamp(16px,2.6vw,19px);color:var(--on-surface-var);max-width:620px;margin:0 auto}
-/* M3 assist chips */
-.chips{margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.chip{display:inline-flex;align-items:center;gap:7px;background:var(--surface-1);border:1px solid var(--outline);color:var(--on-surface-var);font-size:13.5px;font-weight:600;padding:8px 18px;border-radius:99px}
-
-/* ---- M3 buttons: filled pill + tonal ---- */
-.cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* ---------- hero ---------- */
+header{padding:70px 0 30px;text-align:center}
+.logo{width:118px;height:118px;border-radius:30px;box-shadow:0 20px 50px rgba(242,145,60,.3);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(-2deg)}}
+h1{font-size:clamp(38px,6.5vw,58px);font-weight:900;margin:22px 0 8px;letter-spacing:-.5px}
+h1 b{background:linear-gradient(120deg,var(--pri),var(--priD));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:shimmer 4s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+.tagline{font-size:clamp(15px,2.5vw,18px);color:var(--mut);max-width:600px;margin:0 auto}
+.chips{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--sC);border:1px solid var(--out);color:var(--mut);font-size:13.5px;font-weight:600;padding:8px 18px;border-radius:99px;transition:border-color .25s,color .25s}
+.chip:hover{border-color:var(--pri);color:var(--tx)}
+.cta{margin-top:32px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .btn{
   position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:inherit;font-weight:800;font-size:17px;
-  min-height:58px;padding:0 38px;border-radius:99px;cursor:pointer;border:none;
+  font-family:inherit;font-weight:800;font-size:16.5px;
+  min-height:56px;padding:0 36px;border-radius:99px;cursor:pointer;border:none;
   transition:box-shadow .25s,transform .25s cubic-bezier(.34,1.4,.5,1),background .25s;
 }
 .btn:hover{text-decoration:none;transform:translateY(-2px)}
-.btn:active{transform:translateY(0) scale(.98)}
-.btn-p{background:linear-gradient(135deg,var(--primary),var(--primary-deep));color:var(--on-primary);box-shadow:0 8px 26px rgba(242,145,60,.35)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-p{background:linear-gradient(135deg,var(--pri),var(--priD));color:var(--onPri);box-shadow:0 8px 26px rgba(242,145,60,.35)}
 .btn-p:hover{box-shadow:0 14px 36px rgba(242,145,60,.5)}
-.btn-t{background:var(--prim-c);color:var(--on-prim-c)}
-.btn-t:hover{background:#5a3f1d}
-/* M3 state layer ripple-ish */
-.btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.28),transparent 60%);opacity:0;transition:opacity .3s}
-.btn:hover::after{opacity:.55}
+.btn-t{background:var(--sCH);color:var(--tx);border:1px solid var(--out)}
+.btn-t:hover{background:var(--sCHi)}
+.btn::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(255,255,255,.3),transparent 60%);opacity:0;transition:opacity .3s}
+.btn:hover::after{opacity:.5}
 .btn:active::after{opacity:1;transition:opacity .05s}
 
-section{padding:40px 0}
-h2{font-size:28px;font-weight:900;margin-bottom:30px;text-align:center;letter-spacing:-.3px}
-h2 span{color:var(--primary)}
-/* M3 cards: big radius, tonal surface, icon in container */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+/* ---------- app window mockup ---------- */
+.mock{
+  max-width:860px;margin:46px auto 0;background:var(--sCL);
+  border:1px solid var(--out);border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 90px rgba(0,0,0,.55);
+  text-align:right;
+}
+.mock-bar{height:38px;background:var(--sC);display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--out)}
+.dot{width:11px;height:11px;border-radius:50%}
+.d1{background:#ff5f57}.d2{background:#febc2e}.d3{background:#28c840}
+.mock-title{margin:0 auto;font-size:12.5px;font-weight:700;color:var(--mut)}
+.mock-body{display:flex;min-height:300px}
+.mock-side{width:150px;background:var(--sC);border-left:1px solid var(--out);padding:16px 12px;flex:none}
+.mitem{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:700;color:var(--mut);padding:9px 12px;border-radius:12px;margin-bottom:4px}
+.mitem.on{background:var(--sCHi);color:var(--tx)}
+.mock-main{flex:1;padding:18px;display:flex;flex-direction:column;gap:14px}
+.mh{font-size:15px;font-weight:900}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cover{background:var(--sC);border-radius:14px;padding:9px;transition:transform .3s cubic-bezier(.34,1.4,.5,1)}
+.cover:hover{transform:translateY(-4px)}
+.cart{height:64px;border-radius:10px;margin-bottom:7px}
+.c1{background:linear-gradient(135deg,#ffb877,#8a4d16)}
+.c2{background:linear-gradient(135deg,#8ce0c4,#1d5a48)}
+.c3{background:linear-gradient(135deg,#e0a6ff,#5a3180)}
+.cover small{font-size:10.5px;font-weight:700;color:var(--mut);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* mini player with live EQ */
+.mini{
+  margin-top:auto;background:var(--sCH);border-radius:14px;padding:10px 14px;
+  display:flex;align-items:center;gap:12px;
+}
+.mart{width:38px;height:38px;border-radius:9px;background:linear-gradient(135deg,var(--pri),var(--priD));flex:none}
+.mini .meta{flex:1;min-width:0}
+.mini .t1{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini .prog{height:4px;border-radius:99px;background:var(--out);margin-top:7px;overflow:hidden}
+.mini .prog i{display:block;height:100%;width:35%;border-radius:99px;background:linear-gradient(90deg,var(--pri),var(--priD));animation:prog 6s linear infinite}
+@keyframes prog{from{width:12%}to{width:88%}}
+/* EQ bars */
+.eq{display:flex;align-items:flex-end;gap:2.5px;height:22px;flex:none}
+.eq i{width:3.5px;border-radius:2px;background:var(--pri);animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(1){height:40%;animation-delay:0s}
+.eq i:nth-child(2){height:80%;animation-delay:.15s}
+.eq i:nth-child(3){height:55%;animation-delay:.3s;background:var(--tert)}
+.eq i:nth-child(4){height:90%;animation-delay:.1s}
+.eq i:nth-child(5){height:35%;animation-delay:.25s}
+@keyframes eq{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.15)}}
+.eq i{transform-origin:bottom}
+
+/* ---------- sections ---------- */
+section{padding:42px 0}
+h2{font-size:27px;font-weight:900;margin-bottom:30px;text-align:center;letter-spacing:-.3px}
+h2 span{color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px}
 .f{
-  background:var(--surface-1);border:1px solid var(--outline);border-radius:var(--r-card);
-  padding:24px 22px;transition:transform .3s cubic-bezier(.34,1.4,.5,1),background .3s,box-shadow .3s;
+  background:var(--sC);border:1px solid var(--out);border-radius:var(--r);
+  padding:22px 20px;transition:transform .3s cubic-bezier(.34,1.4,.5,1),background .3s,box-shadow .3s,border-color .3s;
 }
-.f:hover{transform:translateY(-5px);background:var(--surface-2);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.f:hover{transform:translateY(-5px);background:var(--sCH);box-shadow:0 18px 40px rgba(0,0,0,.4);border-color:var(--sCHi)}
 .ic{
-  width:52px;height:52px;border-radius:18px;display:grid;place-items:center;
-  font-size:25px;background:var(--prim-c);color:var(--on-prim-c);margin-bottom:14px;
+  width:50px;height:50px;border-radius:16px;display:grid;place-items:center;
+  font-size:24px;background:var(--sCHi);margin-bottom:13px;
+  transition:transform .3s cubic-bezier(.34,1.56,.5,1);
 }
-.f:nth-child(3n) .ic{background:var(--tert-c);color:var(--on-tert-c)}
-.f b{display:block;margin:2px 0 5px;font-size:16.5px}
-.f p{color:var(--on-surface-var);font-size:14px;line-height:1.85}
-code{background:var(--surface-3);padding:2px 10px;border-radius:9px;font-size:.9em;direction:ltr;display:inline-block}
+.f:hover .ic{transform:scale(1.15) rotate(-6deg)}
+.f b{display:block;margin:2px 0 5px;font-size:16px}
+.f p{color:var(--mut);font-size:13.5px;line-height:1.85}
+code{background:var(--sCHi);padding:2px 10px;border-radius:9px;font-size:.9em;direction:ltr;display:inline-block}
 
 .shot{
   display:block;width:min(880px,100%);margin:6px auto 0;
-  border-radius:var(--r-big);border:1px solid var(--outline);
+  border-radius:24px;border:1px solid var(--out);
   box-shadow:0 30px 70px rgba(0,0,0,.5);
 }
 
-/* M3 filled-card CTA */
 .dl-box{
-  background:linear-gradient(135deg,var(--prim-c),#3c2a12);
-  border-radius:var(--r-big);padding:44px 30px;text-align:center;
+  background:linear-gradient(135deg,var(--sCH),#4d3517);
+  border-radius:26px;padding:44px 30px;text-align:center;
   box-shadow:0 20px 50px rgba(0,0,0,.3);
+  border:1px solid rgba(255,184,119,.22);
 }
 .dl-box h2{margin-bottom:6px}
-.dl-box p{color:var(--on-prim-c);opacity:.85;margin-bottom:24px}
+.dl-box p{color:var(--mut);margin-bottom:24px}
 
-footer{text-align:center;color:var(--on-surface-var);font-size:14px;padding:44px 0 52px;margin-top:24px;border-top:1px solid var(--outline)}
-footer a{color:var(--primary)}
+footer{text-align:center;color:var(--mut);font-size:14px;padding:44px 0 52px;margin-top:24px;border-top:1px solid var(--out)}
+footer a{color:var(--pri)}
 
-/* ---- transition overlay (M3 expressive container transform) ---- */
+/* ---------- scroll reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- download transition overlay ---------- */
 #go{
   position:fixed;inset:0;z-index:99;display:grid;place-items:center;
-  background:rgba(20,17,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(22,18,16,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   opacity:0;pointer-events:none;transition:opacity .3s;
 }
 #go.on{opacity:1;pointer-events:auto}
 #go .card{
-  display:flex;flex-direction:column;align-items:center;gap:22px;
-  background:var(--surface-2);border:1px solid var(--outline);
-  border-radius:var(--r-big);padding:44px 58px;
+  display:flex;flex-direction:column;align-items:center;gap:20px;
+  background:var(--sCH);border:1px solid var(--out);
+  border-radius:24px;padding:42px 56px;
   box-shadow:0 30px 80px rgba(0,0,0,.55);
   transform:scale(.8);transition:transform .35s cubic-bezier(.34,1.56,.5,1);
 }
 #go.on .card{transform:scale(1)}
-/* M3 indeterminate circular progress */
 .spin{
-  width:60px;height:60px;border-radius:50%;
-  background:conic-gradient(from 0deg,transparent 0 270deg,var(--primary) 340deg,var(--primary-deep) 360deg);
+  width:58px;height:58px;border-radius:50%;
+  background:conic-gradient(from 0deg,transparent 0 270deg,var(--pri) 340deg,var(--priD) 360deg);
   -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
           mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));
   animation:goSpin 1s linear infinite;
 }
 @keyframes goSpin{to{transform:rotate(360deg)}}
-#go p{font-weight:800;font-size:16.5px;color:var(--on-surface)}
-#go small{color:var(--on-surface-var);font-size:13px;margin-top:-14px}
+#go p{font-weight:800;font-size:16px}
+#go small{color:var(--mut);font-size:13px;margin-top:-12px}
 
-@media (max-width:560px){
-  .btn{min-height:54px;padding:0 28px;font-size:15.5px}
-  #go .card{padding:36px 40px}
+@media (max-width:640px){
+  .mock-side{display:none}
+  .mrow{grid-template-columns:repeat(2,1fr)}
+  .btn{min-height:52px;padding:0 26px;font-size:15px}
+  #go .card{padding:34px 38px}
 }
 </style>
 </head>
 <body>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
 <div class="wrap">
 
 <header>
@@ -181,28 +228,58 @@ footer a{color:var(--primary)}
     <a class="btn btn-p js-dl" href="https://github.com/mobinvarvani/Va4play/releases/latest" rel="noopener">⬇️ دانلود آخرین نسخه</a>
     <a class="btn btn-t" href="https://github.com/mobinvarvani/Va4play" rel="noopener">⭐ سورس روی گیت‌هاب</a>
   </div>
+
+  <!-- live app mockup -->
+  <div class="mock reveal">
+    <div class="mock-bar"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span><span class="mock-title">Va4play</span></div>
+    <div class="mock-body">
+      <div class="mock-side">
+        <div class="mitem on">🏠 Home</div>
+        <div class="mitem">🔍 Search</div>
+        <div class="mitem">📚 Library</div>
+        <div class="mitem">✈️ Telegram</div>
+        <div class="mitem">🎚️ Equalizer</div>
+      </div>
+      <div class="mock-main">
+        <div class="mh">Daily Mix</div>
+        <div class="mrow">
+          <div class="cover"><div class="cart c1"></div><small>Morning Vibes</small></div>
+          <div class="cover"><div class="cart c2"></div><small>Chill Persian</small></div>
+          <div class="cover"><div class="cart c3"></div><small>Night Drive</small></div>
+        </div>
+        <div class="mini">
+          <div class="mart"></div>
+          <div class="meta">
+            <div class="t1">Midnight Drive — (320kbps)</div>
+            <div class="prog"><i></i></div>
+          </div>
+          <div class="eq"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </header>
 
 <section>
   <h2>چی <span>داره؟</span></h2>
   <div class="grid">
-    <div class="f"><div class="ic">🔍</div><b>سرچ و پخش آنلاین</b><p>هرچی خواستی سرچ کن و همون لحظه پخش کن. نتایج فقط کیفیت ۳۲۰ میاد.</p></div>
-    <div class="f"><div class="ic">📁</div><b>آهنگ‌های خودت</b><p>یه آهنگ یا کل پوشه رو از کامپیوترت اضافه کن — کنار آهنگ‌های آنلاین، تو یه کتابخانه.</p></div>
-    <div class="f"><div class="ic">✈️</div><b>تلگرام</b><p>با شماره‌ت لاگین کن (رمز دو مرحله‌ای هم ساپورت می‌شه) و آهنگ‌های سیوت رو بیار تو برنامه.</p></div>
-    <div class="f"><div class="ic">🎤</div><b>لیریک همزمان</b><p>تو فول‌اسکرین، لیریک با آهنگ جلو می‌ره. روی هر خط بزنی، همون لحظه بهش پرش می‌کنه. ریمیکس باشه هم معمولاً پیدا می‌کنه.</p></div>
-    <div class="f"><div class="ic">🎚️</div><b>اکولایزر</b><p>۱۰ باند با چندتا پریست. اگه صدای آهنگ‌ها یه‌دست نیست، Auto Volume خودش تنظیم می‌کنه.</p></div>
-    <div class="f"><div class="ic">📚</div><b>کتابخانه</b><p>پلی‌لیست، میکس پیشنهادی که هر روز عوض می‌شه، علاقه‌مندی‌ها، صف پخش و یه بخش جدا برای آهنگ‌های تلگرام.</p></div>
-    <div class="f"><div class="ic">🖥️</div><b>تری و کیبورد</b><p>پنجره رو که ببندی، تو System Tray می‌مونه. با مدیاکلیدهای کیبورد هم کنترلش کن — Space و فلش‌ها هم کار می‌کنن.</p></div>
+    <div class="f reveal"><div class="ic">🔍</div><b>سرچ و پخش آنلاین</b><p>هرچی خواستی سرچ کن و همون لحظه پخش کن. نتایج فقط کیفیت ۳۲۰ میاد.</p></div>
+    <div class="f reveal"><div class="ic">📁</div><b>آهنگ‌های خودت</b><p>یه آهنگ یا کل پوشه رو از کامپیوترت اضافه کن — کنار آهنگ‌های آنلاین، تو یه کتابخانه.</p></div>
+    <div class="f reveal"><div class="ic">✈️</div><b>تلگرام</b><p>با شماره‌ت لاگین کن (رمز دو مرحله‌ای هم ساپورت می‌شه) و آهنگ‌های سیوت رو بیار تو برنامه.</p></div>
+    <div class="f reveal"><div class="ic">🎤</div><b>لیریک همزمان</b><p>تو فول‌اسکرین، لیریک با آهنگ جلو می‌ره. روی هر خط بزنی، همون لحظه بهش پرش می‌کنه. ریمیکس باشه هم معمولاً پیدا می‌کنه.</p></div>
+    <div class="f reveal"><div class="ic">🎚️</div><b>اکولایزر</b><p>۱۰ باند با چندتا پریست. اگه صدای آهنگ‌ها یه‌دست نیست، Auto Volume خودش تنظیم می‌کنه.</p></div>
+    <div class="f reveal"><div class="ic">📚</div><b>کتابخانه</b><p>پلی‌لیست، میکس پیشنهادی که هر روز عوض می‌شه، علاقه‌مندی‌ها، صف پخش و یه بخش جدا برای آهنگ‌های تلگرام.</p></div>
+    <div class="f reveal"><div class="ic">🖥️</div><b>تری و کیبورد</b><p>پنجره رو که ببندی، تو System Tray می‌مونه. با مدیاکلیدهای کیبورد هم کنترلش کن — Space و فلش‌ها هم کار می‌کنن.</p></div>
   </div>
 </section>
 
 <section>
-  <h2>نمای <span>برنامه</span></h2>
-  <img class="shot" src="home.png" alt="Va4play home screen" loading="lazy">
+  <h2 class="reveal">نمای <span>برنامه</span></h2>
+  <img class="shot reveal" src="home.png" alt="Va4play home screen" loading="lazy">
 </section>
 
 <section>
-  <div class="dl-box">
+  <div class="dl-box reveal">
     <h2>دانلود</h2>
     <p>فایل Setup رو بگیر و نصب کن — یا اگه دوست نداری چیزی نصب شه، نسخه پرتابل ZIP رو باز کن و <code>Va4play.exe</code> رو اجرا کن. همین.</p>
     <a class="btn btn-p js-dl" href="https://github.com/mobinvarvani/Va4play/releases/latest" rel="noopener">⬇️ دانلود از Releases</a>
@@ -226,6 +303,7 @@ footer a{color:var(--primary)}
 </div>
 
 <script>
+// download transition
 document.querySelectorAll('a.js-dl').forEach(function(a){
   a.addEventListener('click',function(e){
     e.preventDefault();
@@ -234,6 +312,18 @@ document.querySelectorAll('a.js-dl').forEach(function(a){
     setTimeout(function(){window.location.href=url},1500);
   });
 });
+// staggered scroll reveal
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){
+      var el=e.target,sibs=Array.prototype.slice.call(el.parentElement.children).filter(function(x){return x.classList.contains('reveal')});
+      el.style.transitionDelay=Math.max(0,sibs.indexOf(el))*90+'ms';
+      el.classList.add('in');
+      io.unobserve(el);
+    }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
 </script>
 </body>
 </html>
